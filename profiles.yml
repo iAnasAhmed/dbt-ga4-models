@@ -1,0 +1,21 @@
+ga4_nour:
+  target: local
+  outputs:
+    # Runs anywhere, no cloud account: GA4-shaped demo data in a DuckDB file
+    local:
+      type: duckdb
+      path: data/ga4.duckdb
+      threads: 4
+    # Small deterministic fixtures for scripts/check_fixtures.py (path set per fixture)
+    fixture:
+      type: duckdb
+      path: "{{ env_var('FIXTURE_DB', 'data/fixture.duckdb') }}"
+      threads: 1
+    # UNVERIFIED: no recorded run against BigQuery. For a future run on an approved sandbox only.
+    bigquery:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT', 'your-gcp-project') }}"
+      dataset: "{{ env_var('DBT_DATASET', 'dbt_ga4') }}"
+      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      threads: 4

@@ -1,0 +1,1388 @@
+{
+ "synthetic": true,
+ "dbt_version": "1.12.6",
+ "adapter": "duckdb",
+ "built_at": "2026-12-03T20:22:49.804406Z",
+ "totals": {
+  "events": 122015,
+  "sessions": 43221,
+  "distinct_users": 18930,
+  "raw_purchase_events": 1741,
+  "purchase_events_without_id": 0,
+  "ga4_transactions": 1699,
+  "extra_purchase_events": 42,
+  "transactions_recorded_more_than_once": 42,
+  "transactions_with_conflicting_values": 0,
+  "web_orders": 1913,
+  "matched": 1699,
+  "missing_in_ga4": 214,
+  "ga4_only": 0,
+  "whatsapp_orders": 144,
+  "ga4_revenue": 2311580.0,
+  "web_delivered_cash": 2061790.0,
+  "web_order_value": 2608440.0,
+  "capture_rate_pct": 88.8,
+  "revenue_gap_pct": 12.1
+ },
+ "bridge": {
+  "matched_value_differences": 0,
+  "matched_refused": 357890,
+  "matched_cancelled": 133230,
+  "ga4_only_value": 0,
+  "missing_in_ga4_delivered_cash": 241330,
+  "matched_refused_orders": 273,
+  "matched_cancelled_orders": 92,
+  "missing_delivered_orders": 176,
+  "gap": 249790,
+  "unexplained": 0
+ },
+ "daily": [
+  {
+   "date": "2026-07-02",
+   "web_orders": 26,
+   "ga4_purchases_matched": 23,
+   "missing_in_ga4": 3,
+   "raw_purchase_events": 23,
+   "ga4_capture_rate_pct": 88.46,
+   "ga4_revenue": 26870.0,
+   "delivered_cash": 23850.0
+  },
+  {
+   "date": "2026-07-03",
+   "web_orders": 17,
+   "ga4_purchases_matched": 17,
+   "missing_in_ga4": 0,
+   "raw_purchase_events": 17,
+   "ga4_capture_rate_pct": 100.0,
+   "ga4_revenue": 20000.0,
+   "delivered_cash": 13770.0
+  },
+  {
+   "date": "2026-07-04",
+   "web_orders": 14,
+   "ga4_purchases_matched": 11,
+   "missing_in_ga4": 3,
+   "raw_purchase_events": 12,
+   "ga4_capture_rate_pct": 78.57,
+   "ga4_revenue": 15010.0,
+   "delivered_cash": 14330.0
+  },
+  {
+   "date": "2026-07-05",
+   "web_orders": 19,
+   "ga4_purchases_matched": 18,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 18,
+   "ga4_capture_rate_pct": 94.74,
+   "ga4_revenue": 24550.0,
+   "delivered_cash": 16140.0
+  },
+  {
+   "date": "2026-07-06",
+   "web_orders": 18,
+   "ga4_purchases_matched": 16,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 16,
+   "ga4_capture_rate_pct": 88.89,
+   "ga4_revenue": 21450.0,
+   "delivered_cash": 19150.0
+  },
+  {
+   "date": "2026-07-07",
+   "web_orders": 16,
+   "ga4_purchases_matched": 14,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 14,
+   "ga4_capture_rate_pct": 87.5,
+   "ga4_revenue": 16690.0,
+   "delivered_cash": 17310.0
+  },
+  {
+   "date": "2026-07-08",
+   "web_orders": 11,
+   "ga4_purchases_matched": 10,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 10,
+   "ga4_capture_rate_pct": 90.91,
+   "ga4_revenue": 15380.0,
+   "delivered_cash": 13860.0
+  },
+  {
+   "date": "2026-07-09",
+   "web_orders": 34,
+   "ga4_purchases_matched": 31,
+   "missing_in_ga4": 3,
+   "raw_purchase_events": 34,
+   "ga4_capture_rate_pct": 91.18,
+   "ga4_revenue": 40600.0,
+   "delivered_cash": 39410.0
+  },
+  {
+   "date": "2026-07-10",
+   "web_orders": 12,
+   "ga4_purchases_matched": 9,
+   "missing_in_ga4": 3,
+   "raw_purchase_events": 9,
+   "ga4_capture_rate_pct": 75.0,
+   "ga4_revenue": 11510.0,
+   "delivered_cash": 12590.0
+  },
+  {
+   "date": "2026-07-11",
+   "web_orders": 18,
+   "ga4_purchases_matched": 18,
+   "missing_in_ga4": 0,
+   "raw_purchase_events": 18,
+   "ga4_capture_rate_pct": 100.0,
+   "ga4_revenue": 24730.0,
+   "delivered_cash": 18830.0
+  },
+  {
+   "date": "2026-07-12",
+   "web_orders": 17,
+   "ga4_purchases_matched": 13,
+   "missing_in_ga4": 4,
+   "raw_purchase_events": 13,
+   "ga4_capture_rate_pct": 76.47,
+   "ga4_revenue": 16070.0,
+   "delivered_cash": 17810.0
+  },
+  {
+   "date": "2026-07-13",
+   "web_orders": 23,
+   "ga4_purchases_matched": 22,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 22,
+   "ga4_capture_rate_pct": 95.65,
+   "ga4_revenue": 26520.0,
+   "delivered_cash": 24730.0
+  },
+  {
+   "date": "2026-07-14",
+   "web_orders": 24,
+   "ga4_purchases_matched": 20,
+   "missing_in_ga4": 4,
+   "raw_purchase_events": 20,
+   "ga4_capture_rate_pct": 83.33,
+   "ga4_revenue": 30740.0,
+   "delivered_cash": 28360.0
+  },
+  {
+   "date": "2026-07-15",
+   "web_orders": 15,
+   "ga4_purchases_matched": 13,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 13,
+   "ga4_capture_rate_pct": 86.67,
+   "ga4_revenue": 22950.0,
+   "delivered_cash": 22930.0
+  },
+  {
+   "date": "2026-07-16",
+   "web_orders": 17,
+   "ga4_purchases_matched": 16,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 17,
+   "ga4_capture_rate_pct": 94.12,
+   "ga4_revenue": 21760.0,
+   "delivered_cash": 18540.0
+  },
+  {
+   "date": "2026-07-17",
+   "web_orders": 24,
+   "ga4_purchases_matched": 21,
+   "missing_in_ga4": 3,
+   "raw_purchase_events": 22,
+   "ga4_capture_rate_pct": 87.5,
+   "ga4_revenue": 29840.0,
+   "delivered_cash": 27960.0
+  },
+  {
+   "date": "2026-07-18",
+   "web_orders": 13,
+   "ga4_purchases_matched": 13,
+   "missing_in_ga4": 0,
+   "raw_purchase_events": 13,
+   "ga4_capture_rate_pct": 100.0,
+   "ga4_revenue": 18530.0,
+   "delivered_cash": 13400.0
+  },
+  {
+   "date": "2026-07-19",
+   "web_orders": 15,
+   "ga4_purchases_matched": 13,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 13,
+   "ga4_capture_rate_pct": 86.67,
+   "ga4_revenue": 20200.0,
+   "delivered_cash": 19090.0
+  },
+  {
+   "date": "2026-07-20",
+   "web_orders": 28,
+   "ga4_purchases_matched": 20,
+   "missing_in_ga4": 8,
+   "raw_purchase_events": 20,
+   "ga4_capture_rate_pct": 71.43,
+   "ga4_revenue": 30190.0,
+   "delivered_cash": 29010.0
+  },
+  {
+   "date": "2026-07-21",
+   "web_orders": 16,
+   "ga4_purchases_matched": 15,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 15,
+   "ga4_capture_rate_pct": 93.75,
+   "ga4_revenue": 17250.0,
+   "delivered_cash": 15680.0
+  },
+  {
+   "date": "2026-07-22",
+   "web_orders": 18,
+   "ga4_purchases_matched": 15,
+   "missing_in_ga4": 3,
+   "raw_purchase_events": 15,
+   "ga4_capture_rate_pct": 83.33,
+   "ga4_revenue": 21130.0,
+   "delivered_cash": 20950.0
+  },
+  {
+   "date": "2026-07-23",
+   "web_orders": 28,
+   "ga4_purchases_matched": 26,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 27,
+   "ga4_capture_rate_pct": 92.86,
+   "ga4_revenue": 38210.0,
+   "delivered_cash": 33260.0
+  },
+  {
+   "date": "2026-07-24",
+   "web_orders": 20,
+   "ga4_purchases_matched": 19,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 19,
+   "ga4_capture_rate_pct": 95.0,
+   "ga4_revenue": 24890.0,
+   "delivered_cash": 17790.0
+  },
+  {
+   "date": "2026-07-25",
+   "web_orders": 24,
+   "ga4_purchases_matched": 20,
+   "missing_in_ga4": 4,
+   "raw_purchase_events": 20,
+   "ga4_capture_rate_pct": 83.33,
+   "ga4_revenue": 24670.0,
+   "delivered_cash": 22850.0
+  },
+  {
+   "date": "2026-07-26",
+   "web_orders": 15,
+   "ga4_purchases_matched": 14,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 14,
+   "ga4_capture_rate_pct": 93.33,
+   "ga4_revenue": 20300.0,
+   "delivered_cash": 15570.0
+  },
+  {
+   "date": "2026-07-27",
+   "web_orders": 21,
+   "ga4_purchases_matched": 18,
+   "missing_in_ga4": 3,
+   "raw_purchase_events": 18,
+   "ga4_capture_rate_pct": 85.71,
+   "ga4_revenue": 22850.0,
+   "delivered_cash": 18310.0
+  },
+  {
+   "date": "2026-07-28",
+   "web_orders": 16,
+   "ga4_purchases_matched": 16,
+   "missing_in_ga4": 0,
+   "raw_purchase_events": 17,
+   "ga4_capture_rate_pct": 100.0,
+   "ga4_revenue": 21500.0,
+   "delivered_cash": 15800.0
+  },
+  {
+   "date": "2026-07-29",
+   "web_orders": 21,
+   "ga4_purchases_matched": 18,
+   "missing_in_ga4": 3,
+   "raw_purchase_events": 18,
+   "ga4_capture_rate_pct": 85.71,
+   "ga4_revenue": 19930.0,
+   "delivered_cash": 25820.0
+  },
+  {
+   "date": "2026-07-30",
+   "web_orders": 23,
+   "ga4_purchases_matched": 19,
+   "missing_in_ga4": 4,
+   "raw_purchase_events": 19,
+   "ga4_capture_rate_pct": 82.61,
+   "ga4_revenue": 23210.0,
+   "delivered_cash": 22690.0
+  },
+  {
+   "date": "2026-07-31",
+   "web_orders": 20,
+   "ga4_purchases_matched": 15,
+   "missing_in_ga4": 5,
+   "raw_purchase_events": 16,
+   "ga4_capture_rate_pct": 75.0,
+   "ga4_revenue": 22960.0,
+   "delivered_cash": 26600.0
+  },
+  {
+   "date": "2026-08-01",
+   "web_orders": 18,
+   "ga4_purchases_matched": 17,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 17,
+   "ga4_capture_rate_pct": 94.44,
+   "ga4_revenue": 24170.0,
+   "delivered_cash": 24170.0
+  },
+  {
+   "date": "2026-08-02",
+   "web_orders": 18,
+   "ga4_purchases_matched": 16,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 17,
+   "ga4_capture_rate_pct": 88.89,
+   "ga4_revenue": 24210.0,
+   "delivered_cash": 23470.0
+  },
+  {
+   "date": "2026-08-03",
+   "web_orders": 22,
+   "ga4_purchases_matched": 20,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 21,
+   "ga4_capture_rate_pct": 90.91,
+   "ga4_revenue": 28450.0,
+   "delivered_cash": 28590.0
+  },
+  {
+   "date": "2026-08-04",
+   "web_orders": 17,
+   "ga4_purchases_matched": 17,
+   "missing_in_ga4": 0,
+   "raw_purchase_events": 17,
+   "ga4_capture_rate_pct": 100.0,
+   "ga4_revenue": 21100.0,
+   "delivered_cash": 11030.0
+  },
+  {
+   "date": "2026-08-05",
+   "web_orders": 27,
+   "ga4_purchases_matched": 25,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 25,
+   "ga4_capture_rate_pct": 92.59,
+   "ga4_revenue": 33070.0,
+   "delivered_cash": 30700.0
+  },
+  {
+   "date": "2026-08-06",
+   "web_orders": 29,
+   "ga4_purchases_matched": 27,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 27,
+   "ga4_capture_rate_pct": 93.1,
+   "ga4_revenue": 33840.0,
+   "delivered_cash": 27430.0
+  },
+  {
+   "date": "2026-08-07",
+   "web_orders": 20,
+   "ga4_purchases_matched": 18,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 18,
+   "ga4_capture_rate_pct": 90.0,
+   "ga4_revenue": 27580.0,
+   "delivered_cash": 21270.0
+  },
+  {
+   "date": "2026-08-08",
+   "web_orders": 21,
+   "ga4_purchases_matched": 19,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 20,
+   "ga4_capture_rate_pct": 90.48,
+   "ga4_revenue": 28110.0,
+   "delivered_cash": 20850.0
+  },
+  {
+   "date": "2026-08-09",
+   "web_orders": 26,
+   "ga4_purchases_matched": 25,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 26,
+   "ga4_capture_rate_pct": 96.15,
+   "ga4_revenue": 36280.0,
+   "delivered_cash": 28610.0
+  },
+  {
+   "date": "2026-08-10",
+   "web_orders": 18,
+   "ga4_purchases_matched": 18,
+   "missing_in_ga4": 0,
+   "raw_purchase_events": 18,
+   "ga4_capture_rate_pct": 100.0,
+   "ga4_revenue": 30540.0,
+   "delivered_cash": 25720.0
+  },
+  {
+   "date": "2026-08-11",
+   "web_orders": 21,
+   "ga4_purchases_matched": 16,
+   "missing_in_ga4": 5,
+   "raw_purchase_events": 16,
+   "ga4_capture_rate_pct": 76.19,
+   "ga4_revenue": 19960.0,
+   "delivered_cash": 17510.0
+  },
+  {
+   "date": "2026-08-12",
+   "web_orders": 25,
+   "ga4_purchases_matched": 22,
+   "missing_in_ga4": 3,
+   "raw_purchase_events": 23,
+   "ga4_capture_rate_pct": 88.0,
+   "ga4_revenue": 29800.0,
+   "delivered_cash": 24860.0
+  },
+  {
+   "date": "2026-08-13",
+   "web_orders": 25,
+   "ga4_purchases_matched": 21,
+   "missing_in_ga4": 4,
+   "raw_purchase_events": 21,
+   "ga4_capture_rate_pct": 84.0,
+   "ga4_revenue": 25860.0,
+   "delivered_cash": 28780.0
+  },
+  {
+   "date": "2026-08-14",
+   "web_orders": 18,
+   "ga4_purchases_matched": 17,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 17,
+   "ga4_capture_rate_pct": 94.44,
+   "ga4_revenue": 20580.0,
+   "delivered_cash": 17220.0
+  },
+  {
+   "date": "2026-08-15",
+   "web_orders": 21,
+   "ga4_purchases_matched": 17,
+   "missing_in_ga4": 4,
+   "raw_purchase_events": 19,
+   "ga4_capture_rate_pct": 80.95,
+   "ga4_revenue": 23400.0,
+   "delivered_cash": 22820.0
+  },
+  {
+   "date": "2026-08-16",
+   "web_orders": 19,
+   "ga4_purchases_matched": 14,
+   "missing_in_ga4": 5,
+   "raw_purchase_events": 14,
+   "ga4_capture_rate_pct": 73.68,
+   "ga4_revenue": 20080.0,
+   "delivered_cash": 21940.0
+  },
+  {
+   "date": "2026-08-17",
+   "web_orders": 27,
+   "ga4_purchases_matched": 23,
+   "missing_in_ga4": 4,
+   "raw_purchase_events": 23,
+   "ga4_capture_rate_pct": 85.19,
+   "ga4_revenue": 35080.0,
+   "delivered_cash": 30560.0
+  },
+  {
+   "date": "2026-08-18",
+   "web_orders": 18,
+   "ga4_purchases_matched": 16,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 17,
+   "ga4_capture_rate_pct": 88.89,
+   "ga4_revenue": 20380.0,
+   "delivered_cash": 16740.0
+  },
+  {
+   "date": "2026-08-19",
+   "web_orders": 18,
+   "ga4_purchases_matched": 15,
+   "missing_in_ga4": 3,
+   "raw_purchase_events": 15,
+   "ga4_capture_rate_pct": 83.33,
+   "ga4_revenue": 17950.0,
+   "delivered_cash": 16620.0
+  },
+  {
+   "date": "2026-08-20",
+   "web_orders": 22,
+   "ga4_purchases_matched": 21,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 22,
+   "ga4_capture_rate_pct": 95.45,
+   "ga4_revenue": 24150.0,
+   "delivered_cash": 20870.0
+  },
+  {
+   "date": "2026-08-21",
+   "web_orders": 30,
+   "ga4_purchases_matched": 29,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 30,
+   "ga4_capture_rate_pct": 96.67,
+   "ga4_revenue": 35930.0,
+   "delivered_cash": 28360.0
+  },
+  {
+   "date": "2026-08-22",
+   "web_orders": 19,
+   "ga4_purchases_matched": 19,
+   "missing_in_ga4": 0,
+   "raw_purchase_events": 20,
+   "ga4_capture_rate_pct": 100.0,
+   "ga4_revenue": 25980.0,
+   "delivered_cash": 21050.0
+  },
+  {
+   "date": "2026-08-23",
+   "web_orders": 23,
+   "ga4_purchases_matched": 21,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 21,
+   "ga4_capture_rate_pct": 91.3,
+   "ga4_revenue": 32440.0,
+   "delivered_cash": 26850.0
+  },
+  {
+   "date": "2026-08-24",
+   "web_orders": 21,
+   "ga4_purchases_matched": 19,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 20,
+   "ga4_capture_rate_pct": 90.48,
+   "ga4_revenue": 25190.0,
+   "delivered_cash": 26420.0
+  },
+  {
+   "date": "2026-08-25",
+   "web_orders": 21,
+   "ga4_purchases_matched": 20,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 20,
+   "ga4_capture_rate_pct": 95.24,
+   "ga4_revenue": 29540.0,
+   "delivered_cash": 25030.0
+  },
+  {
+   "date": "2026-08-26",
+   "web_orders": 20,
+   "ga4_purchases_matched": 18,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 19,
+   "ga4_capture_rate_pct": 90.0,
+   "ga4_revenue": 28520.0,
+   "delivered_cash": 26570.0
+  },
+  {
+   "date": "2026-08-27",
+   "web_orders": 32,
+   "ga4_purchases_matched": 29,
+   "missing_in_ga4": 3,
+   "raw_purchase_events": 33,
+   "ga4_capture_rate_pct": 90.63,
+   "ga4_revenue": 43280.0,
+   "delivered_cash": 33950.0
+  },
+  {
+   "date": "2026-08-28",
+   "web_orders": 14,
+   "ga4_purchases_matched": 13,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 13,
+   "ga4_capture_rate_pct": 92.86,
+   "ga4_revenue": 15700.0,
+   "delivered_cash": 12530.0
+  },
+  {
+   "date": "2026-08-29",
+   "web_orders": 21,
+   "ga4_purchases_matched": 20,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 20,
+   "ga4_capture_rate_pct": 95.24,
+   "ga4_revenue": 29960.0,
+   "delivered_cash": 26120.0
+  },
+  {
+   "date": "2026-08-30",
+   "web_orders": 19,
+   "ga4_purchases_matched": 18,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 19,
+   "ga4_capture_rate_pct": 94.74,
+   "ga4_revenue": 26370.0,
+   "delivered_cash": 19700.0
+  },
+  {
+   "date": "2026-08-31",
+   "web_orders": 21,
+   "ga4_purchases_matched": 16,
+   "missing_in_ga4": 5,
+   "raw_purchase_events": 16,
+   "ga4_capture_rate_pct": 76.19,
+   "ga4_revenue": 18820.0,
+   "delivered_cash": 26700.0
+  },
+  {
+   "date": "2026-09-01",
+   "web_orders": 15,
+   "ga4_purchases_matched": 13,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 13,
+   "ga4_capture_rate_pct": 86.67,
+   "ga4_revenue": 19150.0,
+   "delivered_cash": 13980.0
+  },
+  {
+   "date": "2026-09-02",
+   "web_orders": 22,
+   "ga4_purchases_matched": 22,
+   "missing_in_ga4": 0,
+   "raw_purchase_events": 22,
+   "ga4_capture_rate_pct": 100.0,
+   "ga4_revenue": 26320.0,
+   "delivered_cash": 23800.0
+  },
+  {
+   "date": "2026-09-03",
+   "web_orders": 34,
+   "ga4_purchases_matched": 26,
+   "missing_in_ga4": 8,
+   "raw_purchase_events": 26,
+   "ga4_capture_rate_pct": 76.47,
+   "ga4_revenue": 35730.0,
+   "delivered_cash": 42630.0
+  },
+  {
+   "date": "2026-09-04",
+   "web_orders": 28,
+   "ga4_purchases_matched": 25,
+   "missing_in_ga4": 3,
+   "raw_purchase_events": 25,
+   "ga4_capture_rate_pct": 89.29,
+   "ga4_revenue": 34480.0,
+   "delivered_cash": 32940.0
+  },
+  {
+   "date": "2026-09-05",
+   "web_orders": 22,
+   "ga4_purchases_matched": 22,
+   "missing_in_ga4": 0,
+   "raw_purchase_events": 23,
+   "ga4_capture_rate_pct": 100.0,
+   "ga4_revenue": 27000.0,
+   "delivered_cash": 23310.0
+  },
+  {
+   "date": "2026-09-06",
+   "web_orders": 31,
+   "ga4_purchases_matched": 27,
+   "missing_in_ga4": 4,
+   "raw_purchase_events": 27,
+   "ga4_capture_rate_pct": 87.1,
+   "ga4_revenue": 39890.0,
+   "delivered_cash": 39540.0
+  },
+  {
+   "date": "2026-09-07",
+   "web_orders": 16,
+   "ga4_purchases_matched": 15,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 15,
+   "ga4_capture_rate_pct": 93.75,
+   "ga4_revenue": 21520.0,
+   "delivered_cash": 18080.0
+  },
+  {
+   "date": "2026-09-08",
+   "web_orders": 18,
+   "ga4_purchases_matched": 14,
+   "missing_in_ga4": 4,
+   "raw_purchase_events": 15,
+   "ga4_capture_rate_pct": 77.78,
+   "ga4_revenue": 21630.0,
+   "delivered_cash": 23370.0
+  },
+  {
+   "date": "2026-09-09",
+   "web_orders": 15,
+   "ga4_purchases_matched": 13,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 13,
+   "ga4_capture_rate_pct": 86.67,
+   "ga4_revenue": 18610.0,
+   "delivered_cash": 19120.0
+  },
+  {
+   "date": "2026-09-10",
+   "web_orders": 22,
+   "ga4_purchases_matched": 20,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 20,
+   "ga4_capture_rate_pct": 90.91,
+   "ga4_revenue": 32920.0,
+   "delivered_cash": 28390.0
+  },
+  {
+   "date": "2026-09-11",
+   "web_orders": 14,
+   "ga4_purchases_matched": 13,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 13,
+   "ga4_capture_rate_pct": 92.86,
+   "ga4_revenue": 16120.0,
+   "delivered_cash": 9230.0
+  },
+  {
+   "date": "2026-09-12",
+   "web_orders": 13,
+   "ga4_purchases_matched": 9,
+   "missing_in_ga4": 4,
+   "raw_purchase_events": 9,
+   "ga4_capture_rate_pct": 69.23,
+   "ga4_revenue": 12010.0,
+   "delivered_cash": 13790.0
+  },
+  {
+   "date": "2026-09-13",
+   "web_orders": 17,
+   "ga4_purchases_matched": 16,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 17,
+   "ga4_capture_rate_pct": 94.12,
+   "ga4_revenue": 18520.0,
+   "delivered_cash": 14330.0
+  },
+  {
+   "date": "2026-09-14",
+   "web_orders": 15,
+   "ga4_purchases_matched": 12,
+   "missing_in_ga4": 3,
+   "raw_purchase_events": 12,
+   "ga4_capture_rate_pct": 80.0,
+   "ga4_revenue": 13270.0,
+   "delivered_cash": 8240.0
+  },
+  {
+   "date": "2026-09-15",
+   "web_orders": 22,
+   "ga4_purchases_matched": 19,
+   "missing_in_ga4": 3,
+   "raw_purchase_events": 21,
+   "ga4_capture_rate_pct": 86.36,
+   "ga4_revenue": 22600.0,
+   "delivered_cash": 20170.0
+  },
+  {
+   "date": "2026-09-16",
+   "web_orders": 32,
+   "ga4_purchases_matched": 27,
+   "missing_in_ga4": 5,
+   "raw_purchase_events": 27,
+   "ga4_capture_rate_pct": 84.38,
+   "ga4_revenue": 37140.0,
+   "delivered_cash": 38850.0
+  },
+  {
+   "date": "2026-09-17",
+   "web_orders": 25,
+   "ga4_purchases_matched": 21,
+   "missing_in_ga4": 4,
+   "raw_purchase_events": 21,
+   "ga4_capture_rate_pct": 84.0,
+   "ga4_revenue": 32010.0,
+   "delivered_cash": 28900.0
+  },
+  {
+   "date": "2026-09-18",
+   "web_orders": 35,
+   "ga4_purchases_matched": 32,
+   "missing_in_ga4": 3,
+   "raw_purchase_events": 32,
+   "ga4_capture_rate_pct": 91.43,
+   "ga4_revenue": 45160.0,
+   "delivered_cash": 30580.0
+  },
+  {
+   "date": "2026-09-19",
+   "web_orders": 35,
+   "ga4_purchases_matched": 34,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 36,
+   "ga4_capture_rate_pct": 97.14,
+   "ga4_revenue": 49410.0,
+   "delivered_cash": 43580.0
+  },
+  {
+   "date": "2026-09-20",
+   "web_orders": 20,
+   "ga4_purchases_matched": 19,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 20,
+   "ga4_capture_rate_pct": 95.0,
+   "ga4_revenue": 22050.0,
+   "delivered_cash": 19340.0
+  },
+  {
+   "date": "2026-09-21",
+   "web_orders": 16,
+   "ga4_purchases_matched": 14,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 15,
+   "ga4_capture_rate_pct": 87.5,
+   "ga4_revenue": 16620.0,
+   "delivered_cash": 15010.0
+  },
+  {
+   "date": "2026-09-22",
+   "web_orders": 25,
+   "ga4_purchases_matched": 20,
+   "missing_in_ga4": 5,
+   "raw_purchase_events": 21,
+   "ga4_capture_rate_pct": 80.0,
+   "ga4_revenue": 27400.0,
+   "delivered_cash": 21620.0
+  },
+  {
+   "date": "2026-09-23",
+   "web_orders": 23,
+   "ga4_purchases_matched": 20,
+   "missing_in_ga4": 3,
+   "raw_purchase_events": 20,
+   "ga4_capture_rate_pct": 86.96,
+   "ga4_revenue": 29020.0,
+   "delivered_cash": 26310.0
+  },
+  {
+   "date": "2026-09-24",
+   "web_orders": 22,
+   "ga4_purchases_matched": 20,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 22,
+   "ga4_capture_rate_pct": 90.91,
+   "ga4_revenue": 28150.0,
+   "delivered_cash": 25940.0
+  },
+  {
+   "date": "2026-09-25",
+   "web_orders": 30,
+   "ga4_purchases_matched": 27,
+   "missing_in_ga4": 3,
+   "raw_purchase_events": 29,
+   "ga4_capture_rate_pct": 90.0,
+   "ga4_revenue": 34050.0,
+   "delivered_cash": 31500.0
+  },
+  {
+   "date": "2026-09-26",
+   "web_orders": 19,
+   "ga4_purchases_matched": 17,
+   "missing_in_ga4": 2,
+   "raw_purchase_events": 17,
+   "ga4_capture_rate_pct": 89.47,
+   "ga4_revenue": 17820.0,
+   "delivered_cash": 15500.0
+  },
+  {
+   "date": "2026-09-27",
+   "web_orders": 26,
+   "ga4_purchases_matched": 25,
+   "missing_in_ga4": 1,
+   "raw_purchase_events": 26,
+   "ga4_capture_rate_pct": 96.15,
+   "ga4_revenue": 34880.0,
+   "delivered_cash": 23120.0
+  },
+  {
+   "date": "2026-09-28",
+   "web_orders": 20,
+   "ga4_purchases_matched": 17,
+   "missing_in_ga4": 3,
+   "raw_purchase_events": 17,
+   "ga4_capture_rate_pct": 85.0,
+   "ga4_revenue": 21640.0,
+   "delivered_cash": 18630.0
+  },
+  {
+   "date": "2026-09-29",
+   "web_orders": 27,
+   "ga4_purchases_matched": 21,
+   "missing_in_ga4": 6,
+   "raw_purchase_events": 21,
+   "ga4_capture_rate_pct": 77.78,
+   "ga4_revenue": 29650.0,
+   "delivered_cash": 32560.0
+  }
+ ],
+ "funnel": [
+  {
+   "channel_group": "Paid Social",
+   "sessions": 23308,
+   "view_reach_pct": 55.05,
+   "cart_reach_pct": 15.23,
+   "checkout_reach_pct": 8.19,
+   "purchase_reach_pct": 2.97
+  },
+  {
+   "channel_group": "Organic Search",
+   "sessions": 7041,
+   "view_reach_pct": 54.25,
+   "cart_reach_pct": 15.42,
+   "checkout_reach_pct": 7.68,
+   "purchase_reach_pct": 3.79
+  },
+  {
+   "channel_group": "Direct",
+   "sessions": 6061,
+   "view_reach_pct": 55.45,
+   "cart_reach_pct": 15.77,
+   "checkout_reach_pct": 8.91,
+   "purchase_reach_pct": 5.28
+  },
+  {
+   "channel_group": "Paid Search",
+   "sessions": 2528,
+   "view_reach_pct": 54.51,
+   "cart_reach_pct": 14.75,
+   "checkout_reach_pct": 8.11,
+   "purchase_reach_pct": 6.96
+  },
+  {
+   "channel_group": "Email",
+   "sessions": 2145,
+   "view_reach_pct": 54.22,
+   "cart_reach_pct": 15.52,
+   "checkout_reach_pct": 8.3,
+   "purchase_reach_pct": 6.85
+  },
+  {
+   "channel_group": "Referral",
+   "sessions": 2138,
+   "view_reach_pct": 54.07,
+   "cart_reach_pct": 14.13,
+   "checkout_reach_pct": 7.06,
+   "purchase_reach_pct": 4.49
+  }
+ ],
+ "channels": [
+  {
+   "channel_group": "Paid Social",
+   "sessions": 23308,
+   "distinct_users": 14354,
+   "purchases": 693,
+   "ga4_revenue": 939670.0,
+   "conversion_rate_pct": 2.97
+  },
+  {
+   "channel_group": "Organic Search",
+   "sessions": 7041,
+   "distinct_users": 6013,
+   "purchases": 267,
+   "ga4_revenue": 355650.0,
+   "conversion_rate_pct": 3.79
+  },
+  {
+   "channel_group": "Direct",
+   "sessions": 6061,
+   "distinct_users": 5314,
+   "purchases": 320,
+   "ga4_revenue": 436320.0,
+   "conversion_rate_pct": 5.28
+  },
+  {
+   "channel_group": "Paid Search",
+   "sessions": 2528,
+   "distinct_users": 2384,
+   "purchases": 176,
+   "ga4_revenue": 248920.0,
+   "conversion_rate_pct": 6.96
+  },
+  {
+   "channel_group": "Email",
+   "sessions": 2145,
+   "distinct_users": 2052,
+   "purchases": 147,
+   "ga4_revenue": 204920.0,
+   "conversion_rate_pct": 6.85
+  },
+  {
+   "channel_group": "Referral",
+   "sessions": 2138,
+   "distinct_users": 2036,
+   "purchases": 96,
+   "ga4_revenue": 126100.0,
+   "conversion_rate_pct": 4.49
+  }
+ ],
+ "cash_by_channel": [
+  {
+   "channel_group": "Paid Social",
+   "orders": 774,
+   "ga4_revenue": 939670.0,
+   "delivered_cash": 813040.0,
+   "refused": 128
+  },
+  {
+   "channel_group": "Direct",
+   "orders": 368,
+   "ga4_revenue": 436320.0,
+   "delivered_cash": 399750.0,
+   "refused": 58
+  },
+  {
+   "channel_group": "Organic Search",
+   "orders": 300,
+   "ga4_revenue": 355650.0,
+   "delivered_cash": 313020.0,
+   "refused": 43
+  },
+  {
+   "channel_group": "Paid Search",
+   "orders": 197,
+   "ga4_revenue": 248920.0,
+   "delivered_cash": 228930.0,
+   "refused": 28
+  },
+  {
+   "channel_group": "Email",
+   "orders": 163,
+   "ga4_revenue": 204920.0,
+   "delivered_cash": 180350.0,
+   "refused": 32
+  },
+  {
+   "channel_group": "Referral",
+   "orders": 111,
+   "ga4_revenue": 126100.0,
+   "delivered_cash": 126700.0,
+   "refused": 13
+  }
+ ],
+ "tests": [
+  {
+   "name": "source_not_null_ga4_events_event_name",
+   "status": "pass",
+   "severity": "error",
+   "model": "events"
+  },
+  {
+   "name": "source_not_null_shop_shop_orders_order_id",
+   "status": "pass",
+   "severity": "error",
+   "model": "shop_orders"
+  },
+  {
+   "name": "source_not_null_ga4_events_user_pseudo_id",
+   "status": "pass",
+   "severity": "error",
+   "model": "events"
+  },
+  {
+   "name": "source_accepted_values_shop_shop_orders_status__delivered__refused__cancelled",
+   "status": "pass",
+   "severity": "error",
+   "model": "shop_orders"
+  },
+  {
+   "name": "source_unique_shop_shop_orders_order_id",
+   "status": "pass",
+   "severity": "error",
+   "model": "shop_orders"
+  },
+  {
+   "name": "not_null_stg_ga4__events_event_date",
+   "status": "pass",
+   "severity": "error",
+   "model": "stg_ga4__events"
+  },
+  {
+   "name": "not_null_stg_ga4__events_session_key",
+   "status": "pass",
+   "severity": "error",
+   "model": "stg_ga4__events"
+  },
+  {
+   "name": "accepted_values_int_ga4__sessions_channel_group__Direct__Paid_Search__Paid_Social__Organic_Search__Organic_Social__Email__Referral__Unassigned",
+   "status": "pass",
+   "severity": "error",
+   "model": "int_ga4__sessions"
+  },
+  {
+   "name": "not_null_int_ga4__sessions_session_key",
+   "status": "pass",
+   "severity": "error",
+   "model": "int_ga4__sessions"
+  },
+  {
+   "name": "unique_int_ga4__sessions_session_key",
+   "status": "pass",
+   "severity": "error",
+   "model": "int_ga4__sessions"
+  },
+  {
+   "name": "assert_no_future_or_negative",
+   "status": "pass",
+   "severity": "error",
+   "model": "fct_ga4_purchases"
+  },
+  {
+   "name": "not_null_fct_ga4_purchases_ga4_revenue",
+   "status": "pass",
+   "severity": "error",
+   "model": "fct_ga4_purchases"
+  },
+  {
+   "name": "not_null_fct_ga4_purchases_transaction_id",
+   "status": "pass",
+   "severity": "error",
+   "model": "fct_ga4_purchases"
+  },
+  {
+   "name": "relationships_fct_ga4_purchases_session_key__session_key__ref_int_ga4__sessions_",
+   "status": "pass",
+   "severity": "error",
+   "model": "fct_ga4_purchases"
+  },
+  {
+   "name": "unique_fct_ga4_purchases_transaction_id",
+   "status": "pass",
+   "severity": "error",
+   "model": "fct_ga4_purchases"
+  },
+  {
+   "name": "unique_fct_purchase_reconciliation_order_id",
+   "status": "pass",
+   "severity": "error",
+   "model": "fct_purchase_reconciliation"
+  },
+  {
+   "name": "accepted_values_fct_purchase_reconciliation_match_status__matched__missing_in_ga4__ga4_only",
+   "status": "pass",
+   "severity": "error",
+   "model": "fct_purchase_reconciliation"
+  },
+  {
+   "name": "not_null_fct_purchase_reconciliation_order_id",
+   "status": "pass",
+   "severity": "error",
+   "model": "fct_purchase_reconciliation"
+  },
+  {
+   "name": "not_null_fct_daily_reconciliation_date",
+   "status": "pass",
+   "severity": "error",
+   "model": "fct_daily_reconciliation"
+  },
+  {
+   "name": "assert_ga4_capture_rate_above_80",
+   "status": "pass",
+   "severity": "error",
+   "model": "fct_daily_reconciliation"
+  },
+  {
+   "name": "warn_ga4_revenue_vs_delivered_cash",
+   "status": "warn",
+   "severity": "warn",
+   "model": "fct_daily_reconciliation"
+  },
+  {
+   "name": "unique_fct_daily_reconciliation_date",
+   "status": "pass",
+   "severity": "error",
+   "model": "fct_daily_reconciliation"
+  }
+ ],
+ "unit_tests": [
+  {
+   "name": "session_source_from_first_event_with_tie_break",
+   "status": "pass",
+   "model": "int_ga4__sessions"
+  },
+  {
+   "name": "funnel_is_step_reach_of_all_sessions",
+   "status": "pass",
+   "model": "fct_funnel"
+  },
+  {
+   "name": "purchases_dedupe_conflicts_and_missing_ids",
+   "status": "pass",
+   "model": "fct_ga4_purchases"
+  },
+  {
+   "name": "reconciliation_matched_backend_only_ga4_only",
+   "status": "pass",
+   "model": "fct_purchase_reconciliation"
+  }
+ ],
+ "models": [
+  {
+   "name": "stg_shop__orders",
+   "status": "success",
+   "materialized": "view"
+  },
+  {
+   "name": "stg_ga4__events",
+   "status": "success",
+   "materialized": "view"
+  },
+  {
+   "name": "int_ga4__sessions",
+   "status": "success",
+   "materialized": "view"
+  },
+  {
+   "name": "fct_funnel",
+   "status": "success",
+   "materialized": "table"
+  },
+  {
+   "name": "fct_ga4_purchases",
+   "status": "success",
+   "materialized": "table"
+  },
+  {
+   "name": "fct_purchase_reconciliation",
+   "status": "success",
+   "materialized": "table"
+  },
+  {
+   "name": "fct_daily_channel",
+   "status": "success",
+   "materialized": "table"
+  },
+  {
+   "name": "fct_daily_reconciliation",
+   "status": "success",
+   "materialized": "table"
+  }
+ ],
+ "lineage": [
+  {
+   "id": "model.ga4_nour.fct_daily_reconciliation",
+   "name": "fct_daily_reconciliation",
+   "layer": "marts",
+   "parents": [
+    "model.ga4_nour.fct_purchase_reconciliation",
+    "model.ga4_nour.stg_ga4__events",
+    "model.ga4_nour.stg_shop__orders"
+   ],
+   "description": "Daily GA4 capture rate and GA4 revenue vs delivered cash."
+  },
+  {
+   "id": "model.ga4_nour.fct_purchase_reconciliation",
+   "name": "fct_purchase_reconciliation",
+   "layer": "marts",
+   "parents": [
+    "model.ga4_nour.fct_ga4_purchases",
+    "model.ga4_nour.stg_shop__orders"
+   ],
+   "description": "Each web order matched to GA4 by transaction ID (matched, missing_in_ga4, ga4_only)."
+  },
+  {
+   "id": "model.ga4_nour.stg_shop__orders",
+   "name": "stg_shop__orders",
+   "layer": "staging",
+   "parents": [
+    "source.ga4_nour.shop.shop_orders"
+   ],
+   "description": "Backend orders. delivered_cash is zero unless a cash-on-delivery order was delivered."
+  },
+  {
+   "id": "model.ga4_nour.fct_daily_channel",
+   "name": "fct_daily_channel",
+   "layer": "marts",
+   "parents": [
+    "model.ga4_nour.fct_ga4_purchases",
+    "model.ga4_nour.int_ga4__sessions"
+   ],
+   "description": "Daily sessions, users, purchases and GA4 revenue per channel group."
+  },
+  {
+   "id": "model.ga4_nour.fct_ga4_purchases",
+   "name": "fct_ga4_purchases",
+   "layer": "marts",
+   "parents": [
+    "model.ga4_nour.int_ga4__sessions",
+    "model.ga4_nour.stg_ga4__events"
+   ],
+   "description": "One row per transaction after removing duplicate purchase events."
+  },
+  {
+   "id": "model.ga4_nour.int_ga4__sessions",
+   "name": "int_ga4__sessions",
+   "layer": "intermediate",
+   "parents": [
+    "model.ga4_nour.stg_ga4__events"
+   ],
+   "description": "One row per session with first-touch source, channel group and funnel flags."
+  },
+  {
+   "id": "model.ga4_nour.fct_funnel",
+   "name": "fct_funnel",
+   "layer": "marts",
+   "parents": [
+    "model.ga4_nour.int_ga4__sessions"
+   ],
+   "description": "Funnel step rates per channel group."
+  },
+  {
+   "id": "model.ga4_nour.stg_ga4__events",
+   "name": "stg_ga4__events",
+   "layer": "staging",
+   "parents": [
+    "source.ga4_nour.ga4.events"
+   ],
+   "description": "One row per GA4 event with key parameters unnested."
+  },
+  {
+   "id": "source.ga4_nour.ga4.events",
+   "name": "ga4.events",
+   "layer": "source",
+   "parents": [],
+   "description": "GA4 events. Same field names as the BigQuery export."
+  },
+  {
+   "id": "source.ga4_nour.shop.shop_orders",
+   "name": "shop.shop_orders",
+   "layer": "source",
+   "parents": [],
+   "description": ""
+  }
+ ],
+ "test_counts": {
+  "pass": 21,
+  "warn": 1,
+  "fail": 0,
+  "error": 0
+ },
+ "unit_test_counts": {
+  "pass": 4,
+  "warn": 0,
+  "fail": 0,
+  "error": 0
+ }
+}

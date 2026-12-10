@@ -1,0 +1,132 @@
+version: 2
+
+models:
+  - name: stg_ga4__events
+    description: One row per GA4 event with key parameters unnested.
+    columns:
+      - name: session_key
+        description: user_pseudo_id + ga_session_id. The GA4 session ID alone is not unique across users.
+        data_tests: [not_null]
+      - name: event_date
+        data_tests: [not_null]
+
+  - name: stg_shop__orders
+    description: Backend orders. delivered_cash is zero unless a cash-on-delivery order was delivered.
+
+  - name: int_ga4__sessions
+    description: One row per session with first-touch source, channel group and funnel flags.
+    columns:
+      - name: session_key
+        data_tests: [unique, not_null]
+      - name: channel_group
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Direct', 'Paid Search', 'Paid Social', 'Organic Search', 'Organic Social', 'Email', 'Referral', 'Unassigned']
+
+  - name: fct_ga4_purchases
+    description: One row per transaction after removing duplicate purchase events.
+    columns:
+      - name: transaction_id
+        data_tests: [unique, not_null]
+      - name: session_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('int_ga4__sessions')
+                field: session_key
+      - name: ga4_revenue
+        data_tests: [not_null]
+
+  - name: fct_daily_channel
+    description: Daily sessions, users, purchases and GA4 revenue per channel group.
+
+  - name: fct_funnel
+    description: Funnel step rates per channel group.
+
+  - name: fct_purchase_reconciliation
+    description: Each web order matched to GA4 by transaction ID (matched, missing_in_ga4, ga4_only).
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: match_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['matched', 'missing_in_ga4', 'ga4_only']
+
+  - name: fct_daily_reconciliation
+    description: Daily GA4 capture rate and GA4 revenue vs delivered cash.
+    columns:
+      - name: date
+        data_tests: [unique, not_null]
+
+unit_tests:
+  - name: purchases_dedupe_conflicts_and_missing_ids
+    description: Repeated events keep one row; conflicting values are flagged (tie keeps the higher value); events without an ID are left out; IDs stay strings.
+    model: fct_ga4_purchases
+    given:
+      - input: ref('stg_ga4__events')
+        rows:
+          - {event_name: purchase, transaction_id: "T1", event_ts: "2026-07-01 10:00:00", event_value: 100, session_key: "u1-1", event_date: "2026-07-01"}
+          - {event_name: purchase, transaction_id: "T1", event_ts: "2026-07-01 10:01:00", event_value: 100, session_key: "u1-1", event_date: "2026-07-01"}
+          - {event_name: purchase, transaction_id: "T2", event_ts: "2026-07-01 11:00:00", event_value: 100, session_key: "u2-1", event_date: "2026-07-01"}
+          - {event_name: purchase, transaction_id: "T2", event_ts: "2026-07-01 11:00:00", event_value: 120, session_key: "u2-1", event_date: "2026-07-01"}
+          - {event_name: purchase, transaction_id: "007", event_ts: "2026-07-01 12:00:00", event_value: 50, session_key: "u3-1", event_date: "2026-07-01"}
+          - {event_name: purchase, transaction_id: null, event_ts: "2026-07-01 13:00:00", event_value: 80, session_key: "u4-1", event_date: "2026-07-01"}
+          - {event_name: page_view, transaction_id: null, event_ts: "2026-07-01 09:00:00", event_value: null, session_key: "u1-1", event_date: "2026-07-01"}
+      - input: ref('int_ga4__sessions')
+        rows:
+          - {session_key: "u1-1", channel_group: Direct}
+          - {session_key: "u2-1", channel_group: Email}
+          - {session_key: "u3-1", channel_group: Direct}
+    expect:
+      rows:
+        - {transaction_id: "007", ga4_revenue: 50, times_recorded: 1, value_conflict: false}
+        - {transaction_id: "T1", ga4_revenue: 100, times_recorded: 2, value_conflict: false}
+        - {transaction_id: "T2", ga4_revenue: 120, times_recorded: 2, value_conflict: true}
+
+  - name: reconciliation_matched_backend_only_ga4_only
+    description: Web orders match GA4 by ID; backend-only and GA4-only rows stay visible; WhatsApp orders are not eligible.
+    model: fct_purchase_reconciliation
+    given:
+      - input: ref('stg_shop__orders')
+        rows:
+          - {order_id: "A", order_date: "2026-07-01", status: delivered, order_total: 100, delivered_cash: 100, order_channel: web, utm_source: "(direct)", utm_medium: "(none)"}
+          - {order_id: "B", order_date: "2026-07-01", status: refused, order_total: 200, delivered_cash: 0, order_channel: web, utm_source: "(direct)", utm_medium: "(none)"}
+          - {order_id: "W", order_date: "2026-07-01", status: delivered, order_total: 300, delivered_cash: 300, order_channel: whatsapp}
+      - input: ref('fct_ga4_purchases')
+        rows:
+          - {transaction_id: "A", purchase_date: "2026-07-01", ga4_revenue: 100, channel_group: Direct}
+          - {transaction_id: "G", purchase_date: "2026-07-01", ga4_revenue: 70, channel_group: Direct}
+    expect:
+      rows:
+        - {order_id: "A", match_status: matched}
+        - {order_id: "B", match_status: missing_in_ga4}
+        - {order_id: "G", match_status: ga4_only}
+
+  - name: funnel_is_step_reach_of_all_sessions
+    description: Each step is a share of all sessions, not of the previous step.
+    model: fct_funnel
+    given:
+      - input: ref('int_ga4__sessions')
+        rows:
+          - {session_key: "s1", channel_group: Direct, viewed_item: 1, added_to_cart: 1, began_checkout: 1, purchased: 1}
+          - {session_key: "s2", channel_group: Direct, viewed_item: 1, added_to_cart: 0, began_checkout: 0, purchased: 0}
+          - {session_key: "s3", channel_group: Direct, viewed_item: 0, added_to_cart: 1, began_checkout: 0, purchased: 0}
+          - {session_key: "s4", channel_group: Direct, viewed_item: 0, added_to_cart: 0, began_checkout: 0, purchased: 0}
+    expect:
+      rows:
+        - {channel_group: Direct, sessions: 4, view_reach_pct: 50.0, cart_reach_pct: 50.0, checkout_reach_pct: 25.0, purchase_reach_pct: 25.0}
+
+  - name: session_source_from_first_event_with_tie_break
+    description: When two events share the first timestamp, session_start wins, so the session's source is deterministic.
+    model: int_ga4__sessions
+    given:
+      - input: ref('stg_ga4__events')
+        rows:
+          - {session_key: "u1-1", user_pseudo_id: "u1", event_name: page_view, event_ts: "2026-07-01 10:00:00", event_date: "2026-07-01", source: "google", medium: "cpc"}
+          - {session_key: "u1-1", user_pseudo_id: "u1", event_name: session_start, event_ts: "2026-07-01 10:00:00", event_date: "2026-07-01", source: "newsletter", medium: "email"}
+    expect:
+      rows:
+        - {session_key: "u1-1", source: "newsletter", channel_group: Email, events: 2}

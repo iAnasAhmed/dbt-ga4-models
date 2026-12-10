@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: ga4
+    description: Raw GA4 export (one row per event, parameters nested in event_params).
+    schema: "{{ var('ga4_schema') }}"
+    tables:
+      - name: events
+        identifier: "{{ var('ga4_table') }}"
+        description: GA4 events. Same field names as the BigQuery export.
+        columns:
+          - name: event_name
+            data_tests: [not_null]
+          - name: user_pseudo_id
+            data_tests: [not_null]
+  - name: shop
+    description: Backend orders from the store (the source of truth for money).
+    schema: raw
+    tables:
+      - name: shop_orders
+        columns:
+          - name: order_id
+            data_tests: [unique, not_null]
+          - name: status
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: ['delivered', 'refused', 'cancelled']
