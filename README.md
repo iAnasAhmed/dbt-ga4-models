@@ -1,5 +1,7 @@
 # GA4 dbt models, tested
 
+[![CI](https://github.com/iAnasAhmed/dbt-ga4-models/actions/workflows/ci.yml/badge.svg)](https://github.com/iAnasAhmed/dbt-ga4-models/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A dbt project that turns GA4-shaped events into sessions, a shopping funnel and de-duplicated purchases, then matches them to the store's cash-on-delivery orders. The point: check whether GA4 recorded the purchases, and what part of its value became cash, before anyone treats GA4 revenue as cash.
 
 **Status:** runs locally on **DuckDB** with **synthetic** data. A BigQuery target exists in `profiles.yml`, but it is **unverified**: it has never been run against a real GA4 export.
