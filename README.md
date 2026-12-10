@@ -54,7 +54,7 @@ python -m venv .venv
 .venv\Scripts\python scripts\export_results.py
 .venv\Scripts\python scripts\check_fixtures.py
 ```
-`export_results.py` writes an aggregate-only `summary.json` (no user IDs, order IDs or events) to `data/` and to `web/public/12-dbt-ga4/data/`. That file is the only thing the portfolio page reads.
+`export_results.py` writes an aggregate-only `summary.json` (no user IDs, order IDs or events) to `data/`. That file is the only thing the portfolio page reads.
 
 Optional: `.venv\Scripts\dbt docs generate --profiles-dir .` for a local docs site. It is **not published**: the manifest and catalog have not been reviewed for the public build.
 

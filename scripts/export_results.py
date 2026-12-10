@@ -1,7 +1,7 @@
 """Run right after `dbt build` (before `dbt docs generate`, which overwrites target/run_results.json).
 
 Exports an allowlisted, aggregate-only summary for the portfolio page:
-  data/summary.json  and  ../web/public/12-dbt-ga4/data/summary.json
+  data/summary.json  (and, inside the portfolio workspace, the copy its page reads)
 Nothing row-level (no user IDs, order IDs or events), no manifest/catalog, no docs bundle.
 """
 import json
@@ -103,8 +103,10 @@ out = {"synthetic": True, "dbt_version": man["metadata"]["dbt_version"], "adapte
        "test_counts": count(tests), "unit_test_counts": count(unit_tests)}
 text = json.dumps(out, indent=1, default=str)
 (HERE / "data" / "summary.json").write_text(text)
-pub = HERE.parent / "web" / "public" / "12-dbt-ga4" / "data"
-pub.mkdir(parents=True, exist_ok=True)
-(pub / "summary.json").write_text(text)
+# Inside the portfolio workspace, also refresh the copy its page reads. Run alone, this is skipped.
+if (HERE.parent / "web" / "public").is_dir():
+    pub = HERE.parent / "web" / "public" / "12-dbt-ga4" / "data"
+    pub.mkdir(parents=True, exist_ok=True)
+    (pub / "summary.json").write_text(text)
 print(f"summary.json: capture {tot['capture_rate_pct']}%, extra purchase events {tot['extra_purchase_events']} on {tot['transactions_recorded_more_than_once']} transactions, "
       f"GA4 vs delivered cash {tot['revenue_gap_pct']:+}% | tests {out['test_counts']} | unit tests {out['unit_test_counts']} | bridge {bridge}")
